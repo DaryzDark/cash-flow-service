@@ -1,0 +1,19 @@
+.navbar-brand {
+  letter-spacing: 0.2px;
+}
+
+#filters .form-label {
+  font-size: 0.8rem;
+  margin-bottom: 0.15rem;
+  color: #6c757d;
+}
+
+table td,
+table th {
+  white-space: nowrap;
+}
+
+table td.comment {
+  white-space: normal;
+  max-width: 280px;
+}

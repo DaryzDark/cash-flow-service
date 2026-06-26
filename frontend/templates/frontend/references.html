@@ -1,0 +1,59 @@
+{% extends "frontend/base.html" %}
+{% load static %}
+
+{% block content %}
+<h1 class="h3 mb-3">Управление справочниками</h1>
+<p class="text-muted">Категория привязана к типу, подкатегория — к категории.</p>
+
+<div class="row g-3">
+  <div class="col-md-6">
+    <div class="card card-body" data-ref="statuses">
+      <h2 class="h5">Статусы</h2>
+      <ul class="list-group list-group-flush mb-2" data-list></ul>
+      <form class="d-flex gap-2" data-add>
+        <input class="form-control form-control-sm" name="name" placeholder="Название" required>
+        <button class="btn btn-sm btn-primary text-nowrap">Добавить</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="col-md-6">
+    <div class="card card-body" data-ref="types">
+      <h2 class="h5">Типы</h2>
+      <ul class="list-group list-group-flush mb-2" data-list></ul>
+      <form class="d-flex gap-2" data-add>
+        <input class="form-control form-control-sm" name="name" placeholder="Название" required>
+        <button class="btn btn-sm btn-primary text-nowrap">Добавить</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="col-md-6">
+    <div class="card card-body" data-ref="categories">
+      <h2 class="h5">Категории</h2>
+      <ul class="list-group list-group-flush mb-2" data-list></ul>
+      <form class="d-flex gap-2" data-add>
+        <input class="form-control form-control-sm" name="name" placeholder="Название" required>
+        <select class="form-select form-select-sm" name="type" data-parent="type" required></select>
+        <button class="btn btn-sm btn-primary text-nowrap">Добавить</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="col-md-6">
+    <div class="card card-body" data-ref="subcategories">
+      <h2 class="h5">Подкатегории</h2>
+      <ul class="list-group list-group-flush mb-2" data-list></ul>
+      <form class="d-flex gap-2" data-add>
+        <input class="form-control form-control-sm" name="name" placeholder="Название" required>
+        <select class="form-select form-select-sm" name="category" data-parent="category" required></select>
+        <button class="btn btn-sm btn-primary text-nowrap">Добавить</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'js/references.js' %}"></script>
+{% endblock %}
